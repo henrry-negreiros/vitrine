@@ -3,10 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Henrry Negreiros | Landing Pages, Automações & Sistemas</title>
+  <title>Henrry Lab | Landing Pages, Automações & Sistemas</title>
+
+  <!-- Favicon (mesma pasta do index.html) -->
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
 
   <!-- Open Graph (Preview com foto no WhatsApp e redes sociais) -->
-  <meta property="og:title" content="Henrry Negreiros | Landing Pages, Automações & Sistemas" />
+  <meta property="og:title" content="Henrry Lab | Landing Pages, Automações & Sistemas" />
   <meta property="og:description" content="Landing pages, automações e sistemas para negócios locais, logística e comércio." />
   <meta property="og:image" content="https://github.com/henrry-negreiros.png" />
 
@@ -37,23 +41,82 @@
       }
     }
   </script>
+
+  <style>
+    /* Efeito Spotlight (glow radial dinâmico nos cards) */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(59, 130, 246, 0.14),
+        transparent 65%
+      );
+      z-index: 0;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .spotlight-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Scroll Reveal suave */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Transição suave das abas */
+    .tab-panel {
+      animation: fadeIn 0.25s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tilt 3D suave na foto */
+    .tilt-wrapper {
+      perspective: 900px;
+    }
+    .tilt-card {
+      transition: transform 0.2s ease-out;
+      transform-style: preserve-3d;
+    }
+  </style>
 </head>
 <body class="bg-obsidian font-sans text-slate-200 antialiased selection:bg-accentBlue/30 selection:text-white">
 
-  <!-- Navbar Minimalista (Ajustada para celular) -->
+  <!-- Navbar Minimalista -->
   <header class="sticky top-0 z-50 border-b border-borderDark/70 bg-obsidian/80 backdrop-blur-md">
     <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-4">
       <a href="#" class="shrink-0 text-sm font-bold tracking-wider text-white uppercase">
         Henrry<span class="text-accentBlue">.</span>Lab
       </a>
       <nav class="flex items-center gap-6 text-sm text-slate-400">
-        <a href="#sobre" class="hidden transition hover:text-white md:inline-block">Sobre</a>
-        <a href="#servicos" class="hidden transition hover:text-white md:inline-block">Para Negócios</a>
-        <a href="#projetos" class="hidden transition hover:text-white md:inline-block">Projetos</a>
-        <a href="#processo" class="hidden transition hover:text-white md:inline-block">Como Funciona</a>
+        <a href="#sobre" class="nav-link hidden transition hover:text-white md:inline-block">Sobre</a>
+        <a href="#servicos" class="nav-link hidden transition hover:text-white md:inline-block">Para Negócios</a>
+        <a href="#projetos" class="nav-link hidden transition hover:text-white md:inline-block">Projetos</a>
+        <a href="#orcamento" class="nav-link hidden transition hover:text-white md:inline-block">Orçamento</a>
         <a
           href="https://wa.me/5589981501791?text=Ol%C3%A1%20Henrry%2C%20vi%20sua%20vitrine%20e%20queria%20conversar%20sobre%20uma%20p%C3%A1gina%20para%20o%20meu%20neg%C3%B3cio."
           target="_blank"
+          rel="noopener noreferrer"
           class="rounded-md border border-borderDark bg-surface px-4 py-1.5 font-medium text-silver transition duration-200 hover:border-accentBlue hover:text-white"
         >
           Contato
@@ -72,7 +135,7 @@
 
     <div class="mx-auto max-w-5xl px-6">
 
-      <!-- 1. HERO (Primeira Dobra em 2 colunas) -->
+      <!-- 1. HERO -->
       <section class="py-20 md:py-28">
         <div class="grid items-center gap-12 md:grid-cols-12">
 
@@ -96,11 +159,10 @@
 
             <div class="mt-10 flex flex-wrap items-center gap-4">
               <a
-                href="https://wa.me/5589981501791?text=Ol%C3%A1%20Henrry%2C%20queria%20um%20or%C3%A7amento%20para%20uma%20landing%20page%20para%20o%20meu%20neg%C3%B3cio."
-                target="_blank"
+                href="#orcamento"
                 class="rounded-lg bg-accentBlue px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-accentBlue/25 transition duration-200 hover:-translate-y-0.5 hover:bg-blue-500"
               >
-                Solicitar orçamento no WhatsApp
+                Montar escopo rápido
               </a>
               <a
                 href="#projetos"
@@ -111,15 +173,17 @@
             </div>
           </div>
 
-          <!-- Foto + Selos Curtos (Direita) -->
+          <!-- Foto com Tilt 3D + Selos Curtos (Direita) -->
           <div class="flex flex-col items-center md:col-span-4 md:items-end">
-            <div class="relative">
-              <div class="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-accentBlue/40 to-silver/20 blur-md"></div>
-              <img
-                src="https://github.com/henrry-negreiros.png"
-                alt="Henrry Negreiros"
-                class="relative h-64 w-64 rounded-2xl border border-borderDark object-cover shadow-2xl md:h-72 md:w-72"
-              />
+            <div class="tilt-wrapper">
+              <div id="hero-tilt" class="tilt-card relative">
+                <div class="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-accentBlue/40 to-silver/20 blur-md"></div>
+                <img
+                  src="https://github.com/henrry-negreiros.png"
+                  alt="Henrry Negreiros"
+                  class="relative h-64 w-64 rounded-2xl border border-borderDark object-cover shadow-2xl md:h-72 md:w-72"
+                />
+              </div>
             </div>
 
             <div class="mt-4 flex flex-wrap justify-center gap-1.5 text-[11px] font-medium text-silver md:justify-end">
@@ -131,17 +195,17 @@
         </div>
       </section>
 
-      <!-- 2. SOBRE MIM (Seção Horizontal) -->
-      <section id="sobre" class="border-t border-borderDark py-20">
+      <!-- 2. SOBRE MIM -->
+      <section id="sobre" class="reveal border-t border-borderDark py-20">
         <div class="grid gap-8 md:grid-cols-12 md:items-start">
           <div class="md:col-span-4">
             <p class="text-xs font-semibold tracking-widest text-accentBlue uppercase">Quem está por trás</p>
-            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">Sobre o mim</h2>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">Sobre mim</h2>
           </div>
 
           <div class="space-y-4 text-sm leading-relaxed text-slate-400 md:col-span-8 md:text-base">
             <p>
-              Sou <strong class="font-medium text-white">Henrry Negreiros</strong>, técnico em Análise e Desenvolvimento de Sistemas (ADS) e iniciando Engenharia de Software em 2027. Tirei nota 10 no TCC desenvolvendo e utilizando o <strong class="font-medium text-silver">Maestro Virtual</strong>, um software de controle por gestos em visão computacional, e também construo projetos como o <strong class="font-medium text-silver">Personal AI OS</strong>. Na prática, atuo na operação real da <strong class="font-medium text-silver">Martins Turismo</strong>, organizando presença digital e atendimento para passageiros e lojistas — experiência que levo para criar landing pages, automações e sistemas que facilitam a venda direto pelo WhatsApp.
+              Sou <strong class="font-medium text-white">Henrry Negreiros</strong>, técnico em Análise e Desenvolvimento de Sistemas (ADS) e iniciando Engenharia de Software em 2027. Tirei nota 10 no TCC desenvolvendo o <strong class="font-medium text-silver">Maestro Virtual</strong>, um software de controle por gestos em visão computacional, e também construo projetos como o <strong class="font-medium text-silver">Personal AI OS</strong>. Na prática, atuo na operação real da <strong class="font-medium text-silver">Martins Turismo</strong>, organizando presença digital e atendimento para passageiros e lojistas — experiência que levo para criar landing pages, automações e sistemas que facilitam a venda direto pelo WhatsApp.
             </p>
 
             <div class="flex flex-wrap gap-2 pt-2 text-xs font-medium text-silver">
@@ -153,29 +217,29 @@
         </div>
       </section>
 
-      <!-- 3. PARA QUEM É (Negócios Locais) -->
-      <section id="servicos" class="border-t border-borderDark py-20">
+      <!-- 3. PARA QUEM É -->
+      <section id="servicos" class="reveal border-t border-borderDark py-20">
         <div class="mb-12">
           <p class="text-xs font-semibold tracking-widest text-accentBlue uppercase">Soluções para o Comércio Local</p>
           <h2 class="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">Para quem eu construo</h2>
         </div>
 
         <div class="grid gap-6 md:grid-cols-3">
-          <div class="rounded-xl border border-borderDark bg-surface/70 p-6 transition duration-200 hover:-translate-y-1 hover:border-accentBlue/60 hover:bg-surface">
+          <div class="spotlight-card rounded-xl border border-borderDark bg-surface/70 p-6 transition duration-200 hover:-translate-y-1 hover:border-accentBlue/60 hover:bg-surface">
             <h3 class="text-base font-semibold text-white">Lojas de Roupas & Comércio</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-400">
               Landing pages profissionais para a bio do Instagram que organizam contato, endereço, horário e facilitam o pedido no WhatsApp.
             </p>
           </div>
 
-          <div class="rounded-xl border border-borderDark bg-surface/70 p-6 transition duration-200 hover:-translate-y-1 hover:border-accentBlue/60 hover:bg-surface">
+          <div class="spotlight-card rounded-xl border border-borderDark bg-surface/70 p-6 transition duration-200 hover:-translate-y-1 hover:border-accentBlue/60 hover:bg-surface">
             <h3 class="text-base font-semibold text-white">Logística & Encomendas</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-400">
               Páginas que explicam rotas, dias de saída e coleta de mercadorias, levando o lojista ou cliente direto para agendar no WhatsApp.
             </p>
           </div>
 
-          <div class="rounded-xl border border-borderDark bg-surface/70 p-6 transition duration-200 hover:-translate-y-1 hover:border-accentBlue/60 hover:bg-surface">
+          <div class="spotlight-card rounded-xl border border-borderDark bg-surface/70 p-6 transition duration-200 hover:-translate-y-1 hover:border-accentBlue/60 hover:bg-surface">
             <h3 class="text-base font-semibold text-white">Automações & Sistemas</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-400">
               Soluções sob medida em código e IA para eliminar tarefas manuais repetitivas e estruturar processos da operação.
@@ -184,37 +248,78 @@
         </div>
       </section>
 
-      <!-- 4. PROJETOS (Martins Turismo em Destaque + Engenharia) -->
-      <section id="projetos" class="border-t border-borderDark py-20">
+      <!-- 4. PROJETOS (Com abas interativas no case principal) -->
+      <section id="projetos" class="reveal border-t border-borderDark py-20">
         <div class="mb-12">
           <p class="text-xs font-semibold tracking-widest text-accentBlue uppercase">Portfólio & Prova Real</p>
           <h2 class="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">Projetos em destaque</h2>
         </div>
 
         <!-- Case Principal: Martins Turismo -->
-        <article class="mb-6 rounded-xl border border-accentBlue/40 bg-surface p-6 transition duration-200 hover:-translate-y-1 hover:border-accentBlue/80 hover:shadow-xl hover:shadow-accentBlue/10 md:p-8">
+        <article class="spotlight-card mb-6 rounded-xl border border-accentBlue/40 bg-surface p-6 transition duration-200 hover:border-accentBlue/80 hover:shadow-xl hover:shadow-accentBlue/10 md:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span class="font-semibold tracking-wider text-accentBlue uppercase">Case Real • Logística & Transporte</span>
             <span class="rounded-full bg-accentBlue/10 px-3 py-0.5 font-medium text-accentBlue">+200 seguidores • 1.000 no total</span>
           </div>
 
-          <h3 class="mt-3 text-xl font-bold text-white md:text-2xl">Martins Turismo</h3>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+            <h3 class="text-xl font-bold text-white md:text-2xl">Martins Turismo</h3>
 
-          <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-400 md:text-base">
-            Estruturação da presença digital e funil de atendimento para uma operação de transporte de passageiros e logística de encomendas na rota <strong class="font-medium text-silver">São Raimundo Nonato • Petrolina/Juazeiro • Toritama • Santa Cruz do Capibaribe • Fortaleza</strong>. Separação clara entre reserva de passagens e envio de mercadorias para lojistas, levando o cliente direto ao WhatsApp certo.
-          </p>
+            <!-- Abas interativas -->
+            <div class="inline-flex rounded-lg border border-borderDark bg-obsidian p-1 text-xs">
+              <button
+                type="button"
+                data-tab="overview"
+                class="case-tab rounded-md bg-accentBlue px-3 py-1 font-medium text-white transition"
+              >
+                Visão Geral
+              </button>
+              <button
+                type="button"
+                data-tab="flow"
+                class="case-tab rounded-md px-3 py-1 font-medium text-slate-400 transition hover:text-white"
+              >
+                Fluxo & Resultado
+              </button>
+            </div>
+          </div>
 
-          <div class="mt-5 flex flex-wrap gap-2 text-xs font-medium text-silver">
-            <span class="rounded border border-borderDark bg-obsidian px-2.5 py-1">Instagram Organizado</span>
-            <span class="rounded border border-borderDark bg-obsidian px-2.5 py-1">Linktree com Pré-Qualificação</span>
-            <span class="rounded border border-borderDark bg-obsidian px-2.5 py-1">Roteamento WhatsApp</span>
-            <span class="rounded border border-borderDark bg-obsidian px-2.5 py-1">Foco em Passageiros & Lojistas</span>
+          <!-- Painel 1: Visão Geral -->
+          <div id="tab-overview" class="tab-panel mt-4">
+            <p class="max-w-3xl text-sm leading-relaxed text-slate-400 md:text-base">
+              Estruturação da presença digital e funil de atendimento para uma operação de transporte de passageiros e logística de encomendas na rota <strong class="font-medium text-silver">São Raimundo Nonato • Petrolina/Juazeiro • Toritama • Santa Cruz do Capibaribe • Fortaleza</strong>. Separação clara entre reserva de passagens e envio de mercadorias para lojistas, levando o cliente direto ao WhatsApp certo.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2 text-xs font-medium text-silver">
+              <span class="rounded border border-borderDark bg-obsidian px-2.5 py-1">Landing Page Mobile-First</span>
+              <span class="rounded border border-borderDark bg-obsidian px-2.5 py-1">GA4 + Eventos Custom</span>
+              <span class="rounded border border-borderDark bg-obsidian px-2.5 py-1">Roteamento WhatsApp</span>
+              <span class="rounded border border-borderDark bg-obsidian px-2.5 py-1">Abas Passageiros & Lojistas</span>
+            </div>
+          </div>
+
+          <!-- Painel 2: Fluxo & Resultado -->
+          <div id="tab-flow" class="tab-panel mt-4 hidden">
+            <div class="grid gap-4 sm:grid-cols-3">
+              <div class="rounded-lg border border-borderDark bg-obsidian/70 p-4">
+                <p class="text-xs font-semibold text-accentBlue">Antes</p>
+                <p class="mt-1 text-sm text-slate-300">Atendimento misturado no direct e no WhatsApp, gerando demora para responder rotas e preços.</p>
+              </div>
+              <div class="rounded-lg border border-borderDark bg-obsidian/70 p-4">
+                <p class="text-xs font-semibold text-accentBlue">Solução</p>
+                <p class="mt-1 text-sm text-slate-300">Separação por abas (Passageiros / Encomendas) com botão direto e rastreamento de cliques no GA4.</p>
+              </div>
+              <div class="rounded-lg border border-borderDark bg-obsidian/70 p-4">
+                <p class="text-xs font-semibold text-accentBlue">Resultado</p>
+                <p class="mt-1 text-sm text-slate-300">Cliente já chega qualificado no WhatsApp sabendo rota e serviço. +200 novos seguidores no perfil.</p>
+              </div>
+            </div>
           </div>
 
           <div class="mt-6 flex flex-wrap items-center gap-5 border-t border-borderDark pt-5">
             <a
               href="https://www.instagram.com/martinsturismo.srn/"
               target="_blank"
+              rel="noopener noreferrer"
               class="text-sm font-medium text-accentBlue transition hover:text-blue-400"
             >
               Ver Instagram (@martinsturismo.srn) →
@@ -222,6 +327,7 @@
             <a
               href="https://linktr.ee/martinsturismo.pi"
               target="_blank"
+              rel="noopener noreferrer"
               class="text-sm font-medium text-silver transition hover:text-white"
             >
               Testar funil (Linktree) →
@@ -231,7 +337,7 @@
 
         <!-- Projetos de Engenharia -->
         <div class="grid gap-6 md:grid-cols-2">
-          <article class="flex flex-col justify-between rounded-xl border border-borderDark bg-surface p-6 transition duration-200 hover:-translate-y-1 hover:border-accentBlue/70 hover:shadow-lg hover:shadow-accentBlue/5">
+          <article class="spotlight-card flex flex-col justify-between rounded-xl border border-borderDark bg-surface p-6 transition duration-200 hover:-translate-y-1 hover:border-accentBlue/70 hover:shadow-lg hover:shadow-accentBlue/5">
             <div>
               <div class="flex items-center justify-between text-xs text-slate-400">
                 <span>Visão Computacional</span>
@@ -245,7 +351,7 @@
             <p class="mt-6 text-xs font-medium text-silver">Python • OpenCV • Flask</p>
           </article>
 
-          <article class="flex flex-col justify-between rounded-xl border border-borderDark bg-surface p-6 transition duration-200 hover:-translate-y-1 hover:border-accentBlue/70 hover:shadow-lg hover:shadow-accentBlue/5">
+          <article class="spotlight-card flex flex-col justify-between rounded-xl border border-borderDark bg-surface p-6 transition duration-200 hover:-translate-y-1 hover:border-accentBlue/70 hover:shadow-lg hover:shadow-accentBlue/5">
             <div>
               <div class="flex items-center justify-between text-xs text-slate-400">
                 <span>Inteligência Artificial</span>
@@ -261,8 +367,8 @@
         </div>
       </section>
 
-      <!-- 5. PROCESSO (Como Funciona em 3 Passos) -->
-      <section id="processo" class="border-t border-borderDark py-20">
+      <!-- 5. PROCESSO -->
+      <section id="processo" class="reveal border-t border-borderDark py-20">
         <div class="mb-12">
           <p class="text-xs font-semibold tracking-widest text-accentBlue uppercase">Sem burocracia</p>
           <h2 class="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">Como funciona na prática</h2>
@@ -289,37 +395,173 @@
         </div>
       </section>
 
-      <!-- 6. CTA FINAL -->
-      <section class="border-t border-borderDark py-20 text-center">
-        <h2 class="text-2xl font-bold tracking-tight text-white md:text-3xl">Bora colocar o seu negócio no ar?</h2>
-        <p class="mx-auto mt-3 max-w-xl text-sm text-slate-400 md:text-base">
-          Me chame no WhatsApp para alinharmos o que faz mais sentido para sua empresa ainda esta semana.
-        </p>
-        <div class="mt-8">
-          <a
-            href="https://wa.me/5589981501791?text=Ol%C3%A1%20Henrry%2C%20vim%20pela%20sua%20p%C3%A1gina%20e%20queria%20um%20or%C3%A7amento."
-            target="_blank"
-            class="inline-block rounded-lg bg-accentBlue px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-accentBlue/25 transition duration-200 hover:-translate-y-0.5 hover:bg-blue-500"
-          >
-            Chamar no WhatsApp
-          </a>
+      <!-- 6. SIMULADOR INTERATIVO / CTA FINAL -->
+      <section id="orcamento" class="reveal border-t border-borderDark py-20">
+        <div class="spotlight-card mx-auto max-w-2xl rounded-2xl border border-borderDark bg-surface/90 p-6 text-center md:p-10">
+          <p class="text-xs font-semibold tracking-widest text-accentBlue uppercase">Orçamento Rápido</p>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">Monte seu escopo em 15 segundos</h2>
+          <p class="mt-2 text-sm text-slate-400">
+            Selecione o que você precisa e já abra o WhatsApp com a mensagem pronta.
+          </p>
+
+          <!-- Seleção do Tipo de Projeto -->
+          <div class="mt-8 text-left">
+            <p class="text-xs font-medium text-silver">1. O que você precisa?</p>
+            <div class="mt-2.5 flex flex-wrap gap-2">
+              <button type="button" data-service="Landing Page" class="scope-btn rounded-lg border border-accentBlue bg-accentBlue/15 px-3.5 py-2 text-xs font-medium text-white transition">
+                Landing Page
+              </button>
+              <button type="button" data-service="Automação" class="scope-btn rounded-lg border border-borderDark bg-obsidian px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-slate-500">
+                Automação
+              </button>
+              <button type="button" data-service="Sistema sob medida" class="scope-btn rounded-lg border border-borderDark bg-obsidian px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-slate-500">
+                Sistema sob medida
+              </button>
+            </div>
+          </div>
+
+          <!-- Seleção do Momento -->
+          <div class="mt-6 text-left">
+            <p class="text-xs font-medium text-silver">2. Qual o seu momento?</p>
+            <div class="mt-2.5 flex flex-wrap gap-2">
+              <button type="button" data-stage="Quero colocar no ar rápido" class="stage-btn rounded-lg border border-accentBlue bg-accentBlue/15 px-3.5 py-2 text-xs font-medium text-white transition">
+                Quero colocar no ar rápido
+              </button>
+              <button type="button" data-stage="Estou planejando" class="stage-btn rounded-lg border border-borderDark bg-obsidian px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-slate-500">
+                Estou planejando
+              </button>
+              <button type="button" data-stage="Já tenho Instagram/identidade" class="stage-btn rounded-lg border border-borderDark bg-obsidian px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-slate-500">
+                Já tenho Instagram/identidade
+              </button>
+            </div>
+          </div>
+
+          <!-- Botão WhatsApp dinâmico -->
+          <div class="mt-8">
+            <a
+              id="wa-dynamic-btn"
+              href="https://wa.me/5589981501791?text=Ol%C3%A1%20Henrry%2C%20vi%20a%20vitrine%20do%20Henrry%20Lab!%20Tenho%20interesse%20em%20Landing%20Page.%20Momento%3A%20Quero%20colocar%20no%20ar%20r%C3%A1pido."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center rounded-lg bg-accentBlue px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-accentBlue/25 transition duration-200 hover:-translate-y-0.5 hover:bg-blue-500 sm:w-auto"
+            >
+              Enviar escopo no WhatsApp →
+            </a>
+            <p id="scope-preview" class="mt-3 text-[11px] text-slate-500">
+              Selecionado: Landing Page • Quero colocar no ar rápido
+            </p>
+          </div>
         </div>
       </section>
 
     </div>
   </main>
 
-  <!-- Rodapé (Cole os links das suas redes abaixo) -->
+  <!-- Rodapé -->
   <footer class="border-t border-borderDark py-8">
     <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 text-xs text-slate-500 md:flex-row">
-      <p>© 2026 Henrry Negreiros.</p>
+      <p>© 2026 Henrry Lab • Henrry Negreiros.</p>
       <div class="flex items-center gap-6">
-        <a href="https://github.com/henrry-negreiros" target="_blank" class="transition hover:text-silver">GitHub</a>
-        <a href="https://www.youtube.com/channel/UCbPbR1C7swJGkN_ufswpRRQ" target="_blank" class="transition hover:text-silver">YouTube</a>
-        <a href="https://www.instagram.com/henrrynegreiross_?bqrl=MWswaWR4ajF5bWRncg%3D%3D&utm_source=qr" target="_blank" class="transition hover:text-silver">Instagram</a>
+        <a href="https://github.com/henrry-negreiros" target="_blank" rel="noopener noreferrer" class="transition hover:text-silver">GitHub</a>
+        <a href="https://www.youtube.com/channel/UCbPbR1C7swJGkN_ufswpRRQ" target="_blank" rel="noopener noreferrer" class="transition hover:text-silver">YouTube</a>
+        <a href="https://www.instagram.com/henrry.lab/" target="_blank" rel="noopener noreferrer" class="transition hover:text-silver">Instagram</a>
       </div>
     </div>
   </footer>
+
+  <!-- Scripts de Interatividade Leve (Vanilla JS) -->
+  <script>
+    // 1. Efeito Spotlight nos cards
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 2. Tilt 3D suave na foto do Hero
+    const tiltCard = document.getElementById('hero-tilt');
+    if (tiltCard) {
+      tiltCard.addEventListener('mousemove', e => {
+        const rect = tiltCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        tiltCard.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+      });
+      tiltCard.addEventListener('mouseleave', () => {
+        tiltCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    // 3. Abas interativas do Case Martins Turismo
+    const tabButtons = document.querySelectorAll('.case-tab');
+    const tabOverview = document.getElementById('tab-overview');
+    const tabFlow = document.getElementById('tab-flow');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabButtons.forEach(b => {
+          b.classList.remove('bg-accentBlue', 'text-white');
+          b.classList.add('text-slate-400');
+        });
+        btn.classList.add('bg-accentBlue', 'text-white');
+        btn.classList.remove('text-slate-400');
+
+        if (target === 'overview') {
+          tabOverview.classList.remove('hidden');
+          tabFlow.classList.add('hidden');
+        } else {
+          tabFlow.classList.remove('hidden');
+          tabOverview.classList.add('hidden');
+        }
+      });
+    });
+
+    // 4. Simulador de escopo -> Link dinâmico WhatsApp
+    let selectedService = 'Landing Page';
+    let selectedStage = 'Quero colocar no ar rápido';
+    const waBtn = document.getElementById('wa-dynamic-btn');
+    const scopePreview = document.getElementById('scope-preview');
+
+    function updateWhatsAppLink() {
+      const msg = `Olá Henrry, vi a vitrine do Henrry Lab! Tenho interesse em ${selectedService}. Momento: ${selectedStage}.`;
+      waBtn.href = `https://wa.me/5589981501791?text=${encodeURIComponent(msg)}`;
+      scopePreview.textContent = `Selecionado: ${selectedService} • ${selectedStage}`;
+    }
+
+    function bindOptionGroup(selector, onSelect) {
+      const buttons = document.querySelectorAll(selector);
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => {
+            b.classList.remove('border-accentBlue', 'bg-accentBlue/15', 'text-white');
+            b.classList.add('border-borderDark', 'bg-obsidian', 'text-slate-300');
+          });
+          btn.classList.add('border-accentBlue', 'bg-accentBlue/15', 'text-white');
+          btn.classList.remove('border-borderDark', 'bg-obsidian', 'text-slate-300');
+          onSelect(btn);
+          updateWhatsAppLink();
+        });
+      });
+    }
+
+    bindOptionGroup('.scope-btn', btn => { selectedService = btn.dataset.service; });
+    bindOptionGroup('.stage-btn', btn => { selectedStage = btn.dataset.stage; });
+
+    // 5. Scroll Reveal leve
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 
 </body>
 </html>
